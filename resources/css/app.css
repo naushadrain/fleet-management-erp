@@ -1,0 +1,119 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views';
+@source '../js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: white;
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-input: var(--border);
+    --color-ring: var(--accent);
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-destructive: #ef4444;
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+    color-scheme: light;
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #fff;
+    --primary: #0f172a;
+    --primary-foreground: #fff;
+    --accent: #2563eb;
+    --muted: #eff4fa;
+    --muted-foreground: #475569;
+    --border: #dbe4ef;
+    --radius: 0.75rem;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #080f1f;
+    --foreground: #f1f5f9;
+    --card: #101a2f;
+    --primary: #dbeafe;
+    --primary-foreground: #0f172a;
+    --accent: #2563eb;
+    --muted: #18243b;
+    --muted-foreground: #bac8dc;
+    --border: #293850;
+}
+
+@layer base {
+    body {
+        @apply bg-background font-sans text-foreground;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.fleet-site) {
+        scroll-behavior: smooth;
+    }
+}
+
+.fleet-site {
+    color-scheme: light;
+    color: #0f172a;
+    background: #f8fafc;
+}
+
+.fleet-site section[id] {
+    scroll-margin-top: 4rem;
+}
+
+.fleet-site :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.fleet-wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+}
+
+.fleet-hero {
+    background-color: #eff6ff;
+    background-image:
+        linear-gradient(to right, #dbeafe70 1px, transparent 1px),
+        linear-gradient(to bottom, #dbeafe70 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.fleet-label {
+    @apply text-xs font-bold tracking-wide text-blue-800;
+}
+
+.fleet-card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-900/3;
+}
+
+.fleet-button,
+.fleet-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-center text-sm font-semibold motion-safe:transition-colors;
+}
+
+.fleet-button {
+    @apply bg-blue-700 text-white hover:bg-blue-800;
+}
+
+.fleet-secondary {
+    @apply border border-slate-200 bg-white text-slate-900 hover:bg-slate-100;
+}
